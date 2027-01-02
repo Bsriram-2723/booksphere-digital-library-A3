@@ -192,3 +192,15 @@ document.querySelectorAll('.top nav a').forEach(link => {
 
 drawFilters();
 drawBooks();
+const heroBook = document.querySelector('.book-front');
+let heroIndex = 0;
+setInterval(() => {
+  heroBook.classList.add('flip');
+  setTimeout(() => {
+    heroIndex = (heroIndex + 1) % books.length;
+    const b = books[heroIndex];
+    heroBook.style.background = b.color;
+    heroBook.innerHTML = `<span>${b.title}</span><small>${b.author.toUpperCase()}</small>`;
+    heroBook.classList.remove('flip');
+  }, 400);
+}, 3500);
