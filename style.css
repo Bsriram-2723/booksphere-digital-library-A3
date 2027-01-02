@@ -142,3 +142,8 @@ button:not(.team-card):focus-visible,a:focus-visible,.filter:focus-visible,.save
 .primary:hover::after,.login-button:hover::after,.secondary:hover::after,.text-button:hover::after,.filter:hover::after,.save:hover::after,.book-dialog-close:hover::after,.team-dialog-close:hover::after,#loginDialog .close:hover::after{left:145%}
 .primary:active,.login-button:active,.secondary:active,.filter:active,.save:active{transform:scale(.97)}
 @media(prefers-reduced-motion:reduce){.primary::after,.login-button::after,.secondary::after,.text-button::after,.filter::after,.save::after,.book-dialog-close::after,.team-dialog-close::after,#loginDialog .close::after{transition:none}}
+
+.hero-visual{perspective:900px}
+.book-front{transition:transform .4s ease,background .4s ease}
+.book-front.flip{transform:translate(0,-5px) rotate(3deg) rotateY(90deg)}
+.book-front span{font-size:20px}
