@@ -190,7 +190,5 @@ document.querySelectorAll('.top nav a').forEach(link => {
   link.onclick = () => document.querySelector('.top nav').classList.remove('open');
 });
 
-
-    if (next === 2) setTimeout(() => paintBook(el), 450);
-  });
-}, 3500);
+drawFilters();
+drawBooks();
