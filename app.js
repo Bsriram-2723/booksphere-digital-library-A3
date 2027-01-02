@@ -190,17 +190,21 @@ document.querySelectorAll('.top nav a').forEach(link => {
   link.onclick = () => document.querySelector('.top nav').classList.remove('open');
 });
 
-drawFilters();
-drawBooks();
-const heroBook = document.querySelector('.book-front');
-let heroIndex = 0;
+const heroBooks = [...document.querySelectorAll('.hero-visual .book')];
+let heroNext = 0;
+const paintBook = el => {
+  const b = books[heroNext++ % books.length];
+  el.style.background = b.color;
+  el.innerHTML = `<span>${b.title}</span><small>${b.author.toUpperCase()}</small>`;
+};
+heroBooks.forEach((el, i) => {
+  el.dataset.pos = i;
+  paintBook(el);
+});
 setInterval(() => {
-  heroBook.classList.add('flip');
-  setTimeout(() => {
-    heroIndex = (heroIndex + 1) % books.length;
-    const b = books[heroIndex];
-    heroBook.style.background = b.color;
-    heroBook.innerHTML = `<span>${b.title}</span><small>${b.author.toUpperCase()}</small>`;
-    heroBook.classList.remove('flip');
-  }, 400);
+  heroBooks.forEach(el => {
+    const next = (Number(el.dataset.pos) + 2) % 3;
+    el.dataset.pos = next;
+    if (next === 2) setTimeout(() => paintBook(el), 450);
+  });
 }, 3500);
